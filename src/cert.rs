@@ -141,7 +141,7 @@ impl<'a> Cert<'a> {
 
     /// Returns an indication of whether the certificate is an end-entity (leaf) certificate,
     /// or a certificate authority.
-    pub fn end_entity_or_ca(&self) -> &EndEntityOrCa {
+    pub fn end_entity_or_ca(&self) -> &EndEntityOrCa<'_> {
         &self.ee_or_ca
     }
 }

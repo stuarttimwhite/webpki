@@ -72,7 +72,7 @@ impl<'a> TryFrom<&'a [u8]> for EndEntityCert<'a> {
 }
 
 impl<'a> EndEntityCert<'a> {
-    pub(super) fn inner(&self) -> &cert::Cert {
+    pub(super) fn inner(&self) -> &cert::Cert<'_> {
         &self.inner
     }
 

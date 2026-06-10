@@ -41,7 +41,7 @@ pub struct DnsName(String);
 #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
 impl DnsName {
     /// Returns a `DnsNameRef` that refers to this `DnsName`.
-    pub fn as_ref(&self) -> DnsNameRef {
+    pub fn as_ref(&self) -> DnsNameRef<'_> {
         DnsNameRef(self.0.as_bytes())
     }
 }

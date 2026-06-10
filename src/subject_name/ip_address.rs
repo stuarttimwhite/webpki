@@ -313,7 +313,7 @@ pub(super) fn presented_id_matches_constraint(
     Ok(true)
 }
 
-pub(crate) fn parse_ipv4_address(ip_address_: &[u8]) -> Result<IpAddrRef, AddrParseError> {
+pub(crate) fn parse_ipv4_address(ip_address_: &[u8]) -> Result<IpAddrRef<'_>, AddrParseError> {
     let mut ip_address = untrusted::Reader::new(untrusted::Input::from(ip_address_));
     let mut is_first_byte = true;
     let mut current_octet: [u8; 3] = [0, 0, 0];
@@ -404,7 +404,7 @@ pub(crate) fn parse_ipv4_address(ip_address_: &[u8]) -> Result<IpAddrRef, AddrPa
     Ok(IpAddrRef::V4(ip_address_, octets))
 }
 
-pub(crate) fn parse_ipv6_address(ip_address_: &[u8]) -> Result<IpAddrRef, AddrParseError> {
+pub(crate) fn parse_ipv6_address(ip_address_: &[u8]) -> Result<IpAddrRef<'_>, AddrParseError> {
     // Compressed addresses are not supported. Also, IPv4-mapped IPv6
     // addresses are not supported. This makes 8 groups of 4
     // hexadecimal characters + 7 colons.
@@ -507,7 +507,7 @@ mod tests {
     const fn ipv4_address(
         ip_address: &[u8],
         octets: [u8; 4],
-    ) -> (&[u8], Result<IpAddrRef, AddrParseError>) {
+    ) -> (&[u8], Result<IpAddrRef<'_>, AddrParseError>) {
         (ip_address, Ok(IpAddrRef::V4(ip_address, octets)))
     }
 
@@ -554,7 +554,7 @@ mod tests {
     const fn ipv6_address(
         ip_address: &[u8],
         octets: [u8; 16],
-    ) -> (&[u8], Result<IpAddrRef, AddrParseError>) {
+    ) -> (&[u8], Result<IpAddrRef<'_>, AddrParseError>) {
         (ip_address, Ok(IpAddrRef::V6(ip_address, octets)))
     }
 

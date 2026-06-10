@@ -35,7 +35,7 @@ pub trait CertRevocationList: Sealed {
 
     /// Try to find a revoked certificate in the CRL by DER encoded serial number. This
     /// may yield an error if the CRL has malformed revoked certificates.
-    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert>, Error>;
+    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert<'_>>, Error>;
 
     /// Verify the CRL signature using the issuer's subject public key information (SPKI)
     /// and a list of supported signature algorithms.
@@ -72,7 +72,7 @@ impl CertRevocationList for OwnedCertRevocationList {
         &self.issuer
     }
 
-    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert>, Error> {
+    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert<'_>>, Error> {
         // note: this is infallible for the owned representation because we process all
         // revoked certificates at the time of construction to build the `revoked_certs` map,
         // returning any encountered errors at that time.
@@ -312,7 +312,7 @@ impl CertRevocationList for BorrowedCertRevocationList<'_> {
         self.issuer.as_slice_less_safe()
     }
 
-    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert>, Error> {
+    fn find_serial(&self, serial: &[u8]) -> Result<Option<BorrowedRevokedCert<'_>>, Error> {
         for revoked_cert_result in self {
             match revoked_cert_result {
                 Err(e) => return Err(e),
@@ -395,7 +395,7 @@ pub struct OwnedRevokedCert {
 #[cfg(feature = "alloc")]
 impl OwnedRevokedCert {
     /// Convert the owned representation of this revoked cert to a borrowed version.
-    pub fn borrow(&self) -> BorrowedRevokedCert {
+    pub fn borrow(&self) -> BorrowedRevokedCert<'_> {
         BorrowedRevokedCert {
             serial_number: &self.serial_number,
             revocation_date: self.revocation_date,
@@ -596,7 +596,7 @@ mod private {
 mod tests {
     use alloc::vec::Vec;
 
-    use crate::{Error, RevocationReason};
+    use crate::{BorrowedCertRevocationList, Error, RevocationReason};
 
     #[test]
     fn revocation_reasons() {

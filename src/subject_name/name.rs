@@ -64,13 +64,13 @@ impl<'a> SubjectNameRef<'a> {
 }
 
 impl<'a> From<DnsNameRef<'a>> for SubjectNameRef<'a> {
-    fn from(dns_name: DnsNameRef<'a>) -> SubjectNameRef {
+    fn from(dns_name: DnsNameRef<'a>) -> SubjectNameRef<'a> {
         SubjectNameRef::DnsName(DnsNameRef(dns_name.0))
     }
 }
 
 impl<'a> From<IpAddrRef<'a>> for SubjectNameRef<'a> {
-    fn from(dns_name: IpAddrRef<'a>) -> SubjectNameRef {
+    fn from(dns_name: IpAddrRef<'a>) -> SubjectNameRef<'a> {
         match dns_name {
             IpAddrRef::V4(ip_address, ip_address_octets) => {
                 SubjectNameRef::IpAddress(IpAddrRef::V4(ip_address, ip_address_octets))
